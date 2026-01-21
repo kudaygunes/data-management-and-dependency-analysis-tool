@@ -1,0 +1,4 @@
+id,name,type,sub_type,crafting_station,ingredients,obtained_from,condition,best_modifier,mod,description
+1,Tomb Crawler,Enemy, , , ,Found in the Underground Desert,Pre-Hardmode, ,Calamity,It is the pre-Hardmode counterpart of the Hardmode Dune Splicer.
+2,The Slime God,Enemy,Boss, , ,"The Slime God does not spawn on its own and requires the player to summon it with the Overloaded Sludge. It can be summoned anywhere, at any time.",Pre-Hardmode, ,Calamity,The Slime God is a Pre-Hardmode boss that is intended to be fought after Skeletron
+3,King Slime,Enemy,Boss, , ,"King Slime can be summoned by using the Slime Crown, in any biome at any time.",Pre-Hardmode, ,Vanilla,"King Slime is a pre-Hardmode boss. Fighting King Slime is not required for game progression, but his defeat may reward the player with useful items. Defeating him for the first time also causes the Nerdy Slime town pet to spawn from the boss."

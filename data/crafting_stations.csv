@@ -1,0 +1,8 @@
+id,name,type,sub_type,crafting_station,ingredients,obtained_from,condition,best_modifier,mod,decription
+1,Iron or Lead Anvil,Crafting Station, ,Work Bench,Iron or Lead Bar x 5, ,Pre-Hardmode, ,Vanilla, 
+2,Furnace,Crafting Station, ,Work Bench,"Stone Block x 20 , Any Wood x 4 , Torch x 3", ,Pre-Hardmode, ,Vanilla, 
+3,Work Bench,Crafting Station, ,Hand,Any Wood x 10, ,Pre-Hardmode, ,Vanilla, 
+4,Shimmer,Crafting Station,Liquid, , , , , ,Vanilla,Shimmer is a vanilla liquid that has the unique function of transforming certain dropped items and entities submerged in it.
+5,Hellforge,Crafting Station, , , ,"The Hellforge cannot be crafted, and is only found in Ruined Houses in the Underworld",Pre-Hardmode, ,Vanilla,"It can only be collected from the Underworld with tools with at least 65 percent pickaxe power, i.e. a Deathbringer or Nightmare Pickaxe or better is required. It cannot be broken by explosives during pre-Hardmode"
+6,Static Refiner,Crafting Station, ,Iron or Lead Anvil ,"Purified Gel x 5 , Solidifier x 1", ,Pre-Hardmode, ,Calamity,Used to craft furniture themed around Statigel and several items that use Purified Gel. It also functions as a Solidifier.
+7,Solidifier,Crafting Station, , , ,Always drooped by The King Slime,Pre-Hardmode, ,Vanilla,"used to craft Slime furniture out of Slime Blocks, from which the Solidifier can also be used to craft. It can also be used to craft Frozen Slime Blocks, which are special friction-less blocks, and Pink Slime Blocks, which negate fall damage and cause players to bounce. "

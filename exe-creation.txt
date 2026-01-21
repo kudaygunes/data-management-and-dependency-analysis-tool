@@ -1,0 +1,2 @@
+pyinstaller --onefile --windowed --add-data "data;data" --add-data "config;config" src/main.py
+pyinstaller --onefile --windowed --add-data "data;data" --add-data "config;config" main.py

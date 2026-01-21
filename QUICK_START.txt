@@ -1,0 +1,150 @@
+# QUICK INSTALLATION GUIDE
+
+## For Windows Users (Easiest Way)
+
+### Requirements
+- Windows 7 or later
+- Nothing else! (Python will be installed automatically if needed)
+
+### Steps
+1. Extract the `terraria_project` folder to your computer
+2. Open the folder in File Explorer
+3. **Double-click** `Terraria Database.bat`
+4. Wait 5-10 seconds for the application to start
+5. The Terraria Crafting Database window will appear
+
+**That's it!** The application is ready to use.
+
+---
+
+## If the .bat File Doesn't Work
+
+### Step 1: Install Python
+1. Go to https://www.python.org/downloads/
+2. Click "Download Python 3.12" (or latest version)
+3. Run the installer
+4. **IMPORTANT**: Check the box that says "Add Python to PATH"
+5. Click "Install Now"
+6. Wait for installation to complete
+7. Close the installer
+8. **Restart your computer**
+
+### Step 2: Install Required Packages
+1. Open Command Prompt:
+   - Press `Windows Key + R`
+   - Type: `cmd`
+   - Press Enter
+
+2. Navigate to the project folder:
+   ```
+   cd path\to\terraria_project
+   ```
+   
+   For example:
+   ```
+   cd C:\Users\YourName\Downloads\terraria_project
+   ```
+
+3. Install dependencies:
+   ```
+   pip install -r requirements.txt
+   ```
+
+4. Wait for installation to complete
+
+### Step 3: Run the Application
+1. In the same Command Prompt, type:
+   ```
+   python src/main.py
+   ```
+
+2. Press Enter
+
+3. The Terraria Crafting Database window will appear in a few seconds
+
+---
+
+## Troubleshooting
+
+### "Python not found" error
+- Python is not installed or not in PATH
+- **Solution**: Follow "If the .bat File Doesn't Work" section above
+- **Remember**: After installing Python, restart your computer
+
+### No items appear in dropdowns
+- CSV files are missing or empty
+- **Solution**: 
+  - Check that `data/melee.csv`, `data/materials.csv`, etc. exist
+  - If missing, create them using the "Create" tab in the app
+
+### "Module not found" error
+- Required packages are not installed
+- **Solution**:
+  1. Open Command Prompt
+  2. Run: `pip install -r requirements.txt`
+  3. Restart the application
+
+### Application window is blank
+- Try closing and reopening the application
+- Try deleting `terraria_crafting.db` and restarting to rebuild the database
+
+---
+
+## Data Files
+
+The application looks for CSV files in the `data/` folder:
+- `melee.csv` - Melee weapons
+- `furnitures.csv` - Furniture items  
+- `materials.csv` - Materials and ores
+- `bars.csv` - Crafting bars
+- `crafting_stations.csv` - Crafting locations
+- `enemies.csv` - Enemy drops
+
+If these files don't exist, they will be created automatically when you add items.
+
+---
+
+## First Time Using the Application
+
+1. **Start the application** using the .bat file or Python
+2. **Home Tab** - Already open
+3. Try searching:
+   - Select a Mod from the first dropdown (if available)
+   - Select an Item Type
+   - Select an Item Name
+   - View the item details
+4. Or **Create a new item**:
+   - Click the "➕ Create" tab
+   - Fill in the form
+   - Click "Save Item"
+
+---
+
+## Getting Help
+
+- **Can't start the application?** → See Troubleshooting section above
+- **How to use the application?** → Read the "Quick Start" section in README.md
+- **Want to add new features?** → Read the "Extending the Application" section in README.md
+- **Finding bugs?** → Check "Known Issues" in README.md
+
+---
+
+## System Requirements
+
+**Minimum:**
+- Windows 7 or later
+- Python 3.8 or higher (if not using .bat file)
+- 100 MB disk space
+- 4 GB RAM
+
+**Recommended:**
+- Windows 10 or later
+- Python 3.10 or higher
+- 1 GB disk space available
+- 8 GB RAM
+
+---
+
+**Need more detailed information?** Read `README.md` in the project folder.
+
+**Questions or issues?** Check the README.md's Troubleshooting section.
