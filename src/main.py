@@ -22,7 +22,7 @@ import tkinter as tk
 import ttkbootstrap as ttk
 from db import DatabaseManager
 from controller import Controller
-from ui import UIManager
+from ui.tabs.manager import UIManager
 import os
 
 def main():

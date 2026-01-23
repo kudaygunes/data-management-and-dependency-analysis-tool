@@ -3,3 +3,4 @@ id,name,type,sub_type,crafting_station,ingredients,obtained_from,condition,best_
 2,Aerialite Bar,Bar, ,Furnace,Aerialite Ore x 4, ,Pre-Hardmode, ,Calamity,They are used to craft various sky-themed items.
 3,Hellstone Bar,Bar, ,Hellforge,"Hellstone x 3 , Obsidian", ,Pre-Hardmode, ,Vanilla, 
 4,Gold Bar,Bar, ,Furnace,Gold Ore x 4, ,Pre-Hardmode, ,Vanilla, 
+5,Demonite Bar,Bar,,Furnace,Demonite Ore x 3,,Pre-Hardmode,,Vanilla,It is the Corruption counterpart to the Crimson's Crimtane Bar.
