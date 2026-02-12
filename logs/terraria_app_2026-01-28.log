@@ -1,0 +1,64 @@
+2026-01-28 16:47:13 - root - INFO - ============================================================
+2026-01-28 16:47:13 - root - INFO - Terraria Crafting Database Application Starting
+2026-01-28 16:47:13 - root - INFO - Log file: logs\terraria_app_2026-01-28.log
+2026-01-28 16:47:13 - root - INFO - Log level: DEBUG
+2026-01-28 16:47:13 - root - INFO - ============================================================
+2026-01-28 16:47:13 - root - INFO - Application startup sequence initiated
+2026-01-28 16:47:13 - root - INFO - Initializing GUI window with ttkbootstrap 'darkly' theme
+2026-01-28 16:47:13 - root - INFO - GUI window created: 1x1+0+0
+2026-01-28 16:47:13 - root - DEBUG - Project root directory: D:\GitRepo\terraria_project\src
+2026-01-28 16:47:13 - root - INFO - Initializing DatabaseManager
+2026-01-28 16:47:13 - root - INFO - DatabaseManager initialized successfully
+2026-01-28 16:47:13 - root - DEBUG - CSV files to load: ['D:\\GitRepo\\terraria_project\\src\\..\\data\\melee.csv', 'D:\\GitRepo\\terraria_project\\src\\..\\data\\furnitures.csv', 'D:\\GitRepo\\terraria_project\\src\\..\\data\\materials.csv', 'D:\\GitRepo\\terraria_project\\src\\..\\data\\bars.csv', 'D:\\GitRepo\\terraria_project\\src\\..\\data\\crafting_stations.csv', 'D:\\GitRepo\\terraria_project\\src\\..\\data\\enemies.csv', 'D:\\GitRepo\\terraria_project\\src\\..\\data\\herbs.csv', 'D:\\GitRepo\\terraria_project\\src\\..\\data\\potions.csv', 'D:\\GitRepo\\terraria_project\\src\\..\\data\\gems.csv']
+2026-01-28 16:47:13 - root - INFO - Starting CSV data loading process
+2026-01-28 16:47:13 - root - WARNING - CSV file not found (will be skipped): D:\GitRepo\terraria_project\src\..\data\melee.csv
+2026-01-28 16:47:13 - root - DEBUG - Found CSV file: D:\GitRepo\terraria_project\src\..\data\furnitures.csv
+2026-01-28 16:47:13 - root - DEBUG - Found CSV file: D:\GitRepo\terraria_project\src\..\data\materials.csv
+2026-01-28 16:47:13 - root - DEBUG - Found CSV file: D:\GitRepo\terraria_project\src\..\data\bars.csv
+2026-01-28 16:47:13 - root - DEBUG - Found CSV file: D:\GitRepo\terraria_project\src\..\data\crafting_stations.csv
+2026-01-28 16:47:13 - root - DEBUG - Found CSV file: D:\GitRepo\terraria_project\src\..\data\enemies.csv
+2026-01-28 16:47:13 - root - DEBUG - Found CSV file: D:\GitRepo\terraria_project\src\..\data\herbs.csv
+2026-01-28 16:47:13 - root - DEBUG - Found CSV file: D:\GitRepo\terraria_project\src\..\data\potions.csv
+2026-01-28 16:47:13 - root - WARNING - CSV file not found (will be skipped): D:\GitRepo\terraria_project\src\..\data\gems.csv
+2026-01-28 16:47:13 - root - INFO - Data loading completed: None CSV files loaded successfully
+2026-01-28 16:47:13 - root - INFO - Initializing UIManager
+2026-01-28 16:47:13 - root - INFO - UIManager initialized successfully
+2026-01-28 16:47:13 - root - INFO - Initializing Controller
+2026-01-28 16:47:13 - root - INFO - Controller initialized successfully
+2026-01-28 16:47:13 - root - DEBUG - Connecting controller to UIManager
+2026-01-28 16:47:13 - root - INFO - Setting up UI components
+2026-01-28 16:47:13 - ui.tabs.home - INFO - Initializing HomeTab - Creating main tab container and UI components
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Starting UI setup for HomeTab - Creating layout and widgets
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Mod dropdown widget - Users can filter by game modification
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Type dropdown widget - Secondary filter based on selected mod
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Name dropdown widget - Final selection of specific item
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created manual search entry field - Alternative search method
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Search button - Triggers manual search operation
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Clear Form button - Resets search interface
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Creating display labels for item details section
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Type display label - Shows item category
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Sub-Type display label - Shows item sub-category
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Condition display label - Shows special requirements
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Crafting Station display label (clickable) - Shows where item is crafted
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Ingredients display label (clickable) - Shows crafting materials
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Obtained From display label (clickable) - Shows item sources
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Best Modifier display label - Shows optimal weapon modifier
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Mod display label - Shows source modification
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Created Description display label - Shows detailed item description
+2026-01-28 16:47:13 - ui.tabs.home - INFO - Display label creation completed - Created 9 labels for item details
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Configuring event handlers for dropdown widgets
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Bound Mod dropdown selection event - Will update Type dropdown
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Bound Type dropdown selection event - Will update Name dropdown
+2026-01-28 16:47:13 - ui.tabs.home - DEBUG - Bound Name dropdown selection event - Will display item details
+2026-01-28 16:47:13 - ui.tabs.home - INFO - Event handlers configured successfully - Dropdowns are now interactive
+2026-01-28 16:47:13 - ui.tabs.home - INFO - HomeTab UI setup completed successfully - All widgets created and configured
+2026-01-28 16:47:13 - root - INFO - UI setup completed successfully
+2026-01-28 16:47:13 - root - INFO - Loading initial data into dropdown menus
+2026-01-28 16:47:13 - root - INFO - Dropdown menus populated successfully
+2026-01-28 16:47:13 - root - INFO - ============================================================
+2026-01-28 16:47:13 - root - INFO - Application initialization completed successfully
+2026-01-28 16:47:13 - root - INFO - Ready for user interaction
+2026-01-28 16:47:13 - root - INFO - ============================================================
+2026-01-28 16:47:13 - root - INFO - Starting main application event loop
+2026-01-28 16:47:52 - root - INFO - Application event loop ended - Application shutdown
+2026-01-28 16:47:52 - root - INFO - Terraria Crafting Database application terminated

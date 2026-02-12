@@ -148,19 +148,13 @@ class DeleteTab:
             # ===== DELETE FROM CSV FILES =====
             # Search all CSV files for this item and remove it
             # We search all files because we're not sure which one it's in
-            for csv_file in ["melee.csv", "furnitures.csv", "materials.csv", "bars.csv", "crafting_stations.csv", "enemies.csv"]:
-                csv_path = f"../data/{csv_file}"
-                if os.path.exists(csv_path):
-                    try:
-                        # Read the CSV file
-                        df = pd.read_csv(csv_path)
-                        # Remove rows where name matches
-                        df = df[df["name"] != item_name]
-                        # Write the file back (now without the deleted item)
-                        df.to_csv(csv_path, index=False)
-                    except Exception as e:
-                        # Error occurred, show message but continue deleting from other files
-                        messagebox.showerror("❌ Error", f"Failed to delete from {csv_file}: {str(e)}")
+            csv_files = ["melee.csv", "furnitures.csv", "materials.csv", "bars.csv", 
+                        "crafting_stations.csv", "enemies.csv", "herbs.csv", "potions.csv", 
+                        "gems.csv", "weapons.csv", "accessories.csv"]
+            
+            for csv_file in csv_files:
+                # Use the database helper method to remove item from each CSV
+                self.controller.db.remove_item_from_csv(item_name, csv_file)
 
             # Success message
             messagebox.showinfo("✅ Success", f"{item_name} has been deleted!")

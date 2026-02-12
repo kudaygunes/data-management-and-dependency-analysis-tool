@@ -134,6 +134,7 @@ class UpdateTab:
 
         # Search for the item by partial name match
         item = self.controller.db.get_item_by_partial_name(item_name)
+        print(f"DEBUG: Searching for '{item_name}', found: {item}")  # DEBUG
         if item:
             # Item found, populate the form with its data
             # First, clear all fields to ensure proper reset
@@ -142,7 +143,10 @@ class UpdateTab:
 
             # Then populate with the item's current data
             for key, entry in self.update_entries.items():
-                entry.insert(0, item.get(key, ""))
+                value = item.get(key, "")  # Get the value
+                if value is None:  # Check if it's None
+                    value = ""  # Set to empty string
+                entry.insert(0, value)  # Insert the value
         else:
             # Item not found
             messagebox.showerror("❌ Error", "Item not found!")
@@ -153,22 +157,21 @@ class UpdateTab:
         
         When user clicks "Update Item" button:
         1. Collect the updated data from form fields
-        2. Update the SQLite database
-        3. Update the CSV files (remove from old file if type changed, add to new file)
-        4. Show success/error message
+        2. Fetch the original item to know which CSV file it's currently in
+        3. Update the SQLite database
+        4. Update the CSV files (remove from old file if type changed, update in new file)
+        5. Show success/error message
         
         Process:
         - The update is based on item name (name field is the key)
         - If the type changed, the item is moved to a different CSV file
         - Old CSV file is updated to remove the item
         - New CSV file is updated to add the item
+        - If type didn't change, the item is updated in-place in the same CSV file
         
         NOTE: If the item name is changed, the old record in the database isn't truly deleted,
         but a new record with the new name is created. This could lead to orphaned records.
         Consider adding logic to handle name changes properly.
-        
-        BUG POTENTIAL: If CSV file operations fail partially (e.g., remove succeeds but add fails),
-        the data could be inconsistent between database and CSV files.
         
         Testing Note: When modifying CSV handling, test these scenarios:
         1. Update item without changing type
@@ -179,6 +182,13 @@ class UpdateTab:
         data = {}
         for key, entry in self.update_entries.items():
             data[key] = entry.get().strip()
+
+        # ===== GET ORIGINAL ITEM FIRST =====
+        # We need to know the original type to find which CSV file it's in
+        old_item = self.controller.db.get_item_by_name(data.get("name"))
+        if not old_item:
+            messagebox.showerror("❌ Error", "Original item not found!")
+            return
 
         # ===== UPDATE DATABASE =====
         # Build SQL UPDATE query
@@ -193,52 +203,35 @@ class UpdateTab:
             # ===== MAP TYPES TO CSV FILES =====
             type_map = {
                 "Crafting Station": "crafting_stations.csv",
-                "Melee": "melee.csv",
+                "Melee": "weapons.csv",
                 "Bar": "bars.csv",
                 "Ore": "materials.csv",
                 "Material": "materials.csv",
                 "Furniture": "furnitures.csv",
-                "Enemy": "enemies.csv"
+                "Enemy": "enemies.csv",
+                "Herb": "herbs.csv",
+                "Potion": "potions.csv",
+                "Gems": "gems.csv",
+                "Accessories": "accessories.csv"
             }
             
-            # Get the original item to check if type changed
-            old_item = self.controller.db.get_item_by_name(data["name"])
-            if not old_item:
-                messagebox.showerror("❌ Error", "Original item not found!")
-                return
-
-            # Determine old and new CSV file paths
+            # Determine old and new CSV file paths based on types
             old_type = old_item.get("type", "")
             old_csv_file = type_map.get(old_type, "unknown.csv")
-            old_csv_path = f"../data/{old_csv_file}"
-
             new_csv_file = type_map.get(data.get("type"), "unknown.csv")
-            new_csv_path = f"../data/{new_csv_file}"
 
             # ===== UPDATE CSV FILES =====
             # If type changed, remove item from old CSV and add to new CSV
             if old_csv_file != new_csv_file:
                 # Remove from old CSV file
-                if os.path.exists(old_csv_path):
-                    try:
-                        df = pd.read_csv(old_csv_path)
-                        df = df[df["name"] != data["name"]]
-                        df.to_csv(old_csv_path, index=False)
-                    except Exception as e:
-                        messagebox.showerror("❌ Error", f"Failed to delete from CSV: {str(e)}")
-
-            # Add/update in new CSV file
-            os.makedirs(os.path.dirname(new_csv_path), exist_ok=True)
-
-            if not os.path.exists(new_csv_path):
-                # Create new CSV file with headers
-                with open(new_csv_path, "w", encoding="utf-8") as f:
-                    f.write(",".join(data.keys()) + "\n")
-            # Append to CSV file
-            with open(new_csv_path, "a", encoding="utf-8") as f:
-                f.write(",".join(data.values()) + "\n")
-                f.flush()
-                os.fsync(f.fileno())
+                self.controller.db.remove_item_from_csv(data["name"], old_csv_file)
+                # Add to new CSV file (use the id from the original item)
+                item_id = old_item.get("id")
+                self.controller.db.add_item_to_csv(data, new_csv_file, item_id)
+            else:
+                # Type didn't change, update in the same CSV file
+                item_id = old_item.get("id")
+                self.controller.db.update_item_in_csv(data["name"], data, new_csv_file, item_id)
 
             # Success message
             messagebox.showinfo("✅ Success", "Item updated successfully!")

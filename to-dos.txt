@@ -1,0 +1,5 @@
+as you can see ui.py became too big and still expanding with new fatures. this isn't modular, against the POM,against the engineering principles and looks amateur.
+can you split "Home", "Create", "Update", "Delete" and their related functions into separate .py files? 
+retain all the comments you wrote before.
+don't update any .md files yet.
+don't run any python commands to run the application after finish.

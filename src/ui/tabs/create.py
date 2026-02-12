@@ -153,20 +153,6 @@ class CreateTab:
             messagebox.showerror("❌ Error", "Mod cannot be empty!")
             return
         
-        # ===== DETERMINE CSV FILE =====
-        # Map the item type to the appropriate CSV file
-        type_map = {
-            "Crafting Station": "crafting_stations.csv",
-            "Melee": "melee.csv",
-            "Bar": "bars.csv",
-            "Ore": "materials.csv",
-            "Material": "materials.csv",
-            "Furniture": "furnitures.csv"
-        }
-
-        csv_file = type_map.get(data.get("type"), "unknown.csv")
-        csv_path = f"../data/{csv_file}"
-
         # ===== CHECK FOR DUPLICATES =====
         # Make sure this item doesn't already exist in the database
         existing = self.controller.db.execute_query("SELECT 1 FROM items WHERE name = ?", (data.get("name"),))
@@ -189,21 +175,36 @@ class CreateTab:
             self.controller.db.conn.commit()
             print("Item saved successfully to database.")
 
-            # ===== SAVE TO CSV FILE =====
-            # Add the item to the appropriate CSV file
-            os.makedirs(os.path.dirname(csv_path), exist_ok=True)
+            # ===== GET THE ID OF THE NEWLY CREATED ITEM =====
+            # We need the id to add to the CSV file
+            item_id = self.controller.db.get_last_insert_id()
+            if item_id is None:
+                messagebox.showerror("❌ Error", "Failed to get item id from database!")
+                return
 
-            if not os.path.exists(csv_path):
-                # CSV file doesn't exist, create it with headers
-                print(f"Creating new CSV file: {csv_path}")
-                with open(csv_path, "w", encoding="utf-8") as f:
-                    f.write(",".join(data.keys()) + "\n")
-            # Append the new item to the CSV file
-            with open(csv_path, "a", encoding="utf-8") as f:
-                f.write(",".join(data.values()) + "\n")
-                f.flush()
-                os.fsync(f.fileno())
-                print(f"Item saved to CSV: {csv_file} -> {data.values()}")
+            # ===== SAVE TO CSV FILE =====
+            # Determine which CSV file to save to based on type
+            type_map = {
+                "Crafting Station": "crafting_stations.csv",
+                "Melee": "weapons.csv",
+                "Bar": "bars.csv",
+                "Ore": "materials.csv",
+                "Material": "materials.csv",
+                "Furniture": "furnitures.csv",
+                "Enemy": "enemies.csv",
+                "Herb": "herbs.csv",
+                "Potion": "potions.csv",
+                "Gems": "gems.csv",
+                "Accessories": "accessories.csv"
+            }
+            csv_file = type_map.get(data.get("type"), "unknown.csv")
+            
+            # Add the item to the appropriate CSV file with the id
+            if self.controller.db.add_item_to_csv(data, csv_file, item_id):
+                print(f"Item saved to CSV: {csv_file}")
+            else:
+                messagebox.showerror("❌ CSV Error", f"Failed to save item to CSV file: {csv_file}")
+                return
 
             # Success message
             messagebox.showinfo("✅ Success", "Item saved successfully!")

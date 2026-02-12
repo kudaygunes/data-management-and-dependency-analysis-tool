@@ -64,7 +64,7 @@ class DatabaseManager:
         The table structure includes columns for all known item properties:
         - id: Unique identifier for each item (auto-increment primary key)
         - name: Item name (unique to prevent duplicates)
-        - type: Category of item (e.g., "Melee", "Material", "Furniture")
+        - type: Category of item (e.g., "Weapon", "Material", "Furniture")
         - sub_type: Subcategory of item
         - crafting_station: Where the item is crafted
         - ingredients: Items needed to craft this item (comma-separated)
@@ -95,6 +95,13 @@ class DatabaseManager:
             description TEXT
         );
         """)
+         # ===== CREATE ESSENTIAL INDEXES =====
+        
+        # Most important: Composite index for dropdown filtering
+        self.cursor.execute("""
+            CREATE INDEX IF NOT EXISTS idx_name_type 
+            ON items (name, type);
+        """)
         # Commit the changes to make them permanent
         self.conn.commit()
 
@@ -110,7 +117,7 @@ class DatabaseManager:
         
         Args:
             csv_files (list): List of file paths to CSV files to load.
-                            Example: ["data/melee.csv", "data/materials.csv"]
+                            Example: ["data/weapons.csv", "data/materials.csv"]
         
         NOTE: Missing CSV files are silently skipped (no error is raised).
         
@@ -358,6 +365,138 @@ class DatabaseManager:
         result = [row[0] for row in self.execute_query(query, (mod, item_type))]
         print(f"Items for mod={mod}, type={item_type}: {result}")
         return result
+
+    def get_last_insert_id(self):
+        """
+        Get the id of the last inserted item in the database.
+        
+        Returns:
+            int: The id of the last inserted row, or None if no insert has occurred
+        """
+        try:
+            return self.cursor.lastrowid
+        except Exception as e:
+            print(f"Error getting last insert id: {str(e)}")
+            return None
+
+    def add_item_to_csv(self, data, csv_file, item_id=None):
+        """
+        Add a new item to a CSV file.
+        
+        Args:
+            data (dict): Dictionary containing item data with keys matching CSV columns
+            csv_file (str): CSV file name (e.g., "materials.csv")
+            item_id (int): The id of the item (optional, but should be included)
+        
+        Returns:
+            bool: True if successful, False otherwise
+        """
+        try:
+            csv_path = os.path.join("data", csv_file)
+            os.makedirs(os.path.dirname(csv_path), exist_ok=True)
+            
+            # Create a copy of data with id prepended if provided
+            csv_data = data.copy()
+            if item_id is not None:
+                # Insert id at the beginning
+                csv_data = {"id": item_id, **csv_data}
+            
+            if not os.path.exists(csv_path):
+                # Create new CSV file with headers
+                with open(csv_path, "w", encoding="utf-8") as f:
+                    f.write(",".join(csv_data.keys()) + "\n")
+            
+            # Append the item to the CSV file
+            with open(csv_path, "a", encoding="utf-8") as f:
+                f.write(",".join(str(v) for v in csv_data.values()) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+            
+            print(f"Item added to CSV: {csv_file}")
+            return True
+        except Exception as e:
+            print(f"Error adding item to CSV: {str(e)}")
+            return False
+
+    def update_item_in_csv(self, item_name, data, csv_file, item_id=None):
+        """
+        Update an existing item in a CSV file by replacing the row.
+        
+        Args:
+            item_name (str): The name of the item to update
+            data (dict): Dictionary containing updated item data
+            csv_file (str): CSV file name (e.g., "materials.csv")
+            item_id (int): The id of the item (optional, but should be included)
+        
+        Returns:
+            bool: True if successful, False otherwise
+        """
+        try:
+            csv_path = os.path.join("data", csv_file)
+            
+            if not os.path.exists(csv_path):
+                # File doesn't exist, create it with the new item
+                return self.add_item_to_csv(data, csv_file, item_id)
+            
+            # Read the CSV file
+            df = pd.read_csv(csv_path)
+            
+            # Remove the old row with the same name
+            df = df[df["name"] != item_name]
+            
+            # Create updated row with id if provided
+            updated_data = data.copy()
+            if item_id is not None:
+                updated_data = {"id": item_id, **updated_data}
+            else:
+                # If no id provided, try to get it from the original data
+                # In case of name change
+                if "id" not in updated_data and len(df) > 0:
+                    updated_data = {"id": df.iloc[-1]["id"] + 1, **updated_data}
+            
+            # Add the updated row
+            df = pd.concat([df, pd.DataFrame([updated_data])], ignore_index=True)
+            
+            # Write back to CSV
+            df.to_csv(csv_path, index=False, encoding="utf-8")
+            
+            print(f"Item updated in CSV: {csv_file}")
+            return True
+        except Exception as e:
+            print(f"Error updating item in CSV: {str(e)}")
+            return False
+
+    def remove_item_from_csv(self, item_name, csv_file):
+        """
+        Remove an item from a CSV file.
+        
+        Args:
+            item_name (str): The name of the item to remove
+            csv_file (str): CSV file name (e.g., "materials.csv")
+        
+        Returns:
+            bool: True if successful, False otherwise
+        """
+        try:
+            csv_path = os.path.join("data", csv_file)
+            
+            if not os.path.exists(csv_path):
+                return True  # File doesn't exist, nothing to remove
+            
+            # Read the CSV file
+            df = pd.read_csv(csv_path)
+            
+            # Remove rows where name matches
+            df = df[df["name"] != item_name]
+            
+            # Write back to CSV
+            df.to_csv(csv_path, index=False, encoding="utf-8")
+            
+            print(f"Item removed from CSV: {csv_file}")
+            return True
+        except Exception as e:
+            print(f"Error removing item from CSV: {str(e)}")
+            return False
 
     def close(self):
         """
